@@ -1,7 +1,3 @@
-Perfect! Here’s a concise, copy-paste friendly version of the README for WSL + Docker setup:
-
----
-
 # Quick WSL + Docker Setup
 
 ## 1. Install WSL & Ubuntu
@@ -53,6 +49,36 @@ docker run hello-world
 ```
 
 ---
+
+## 5. Docker registry
+The registry on the NAS is not HTTPS, but HTTP there for you need to add the IP to the unsecure list.
+
+### synology
+```bash
+# open file
+    vi /etc/docker/daemon.json
+# Add the following lines to the file:
+    {
+    "insecure-registries": ["192.168.51.10:5002"]
+    }
+# restart service
+    sudo synosystemctl restart pkgctl-ContainerManager
+```
+
+### normal
+```bash
+# open file
+    sudo nano /etc/docker/daemon.json
+
+# Add the following lines to the file:
+    {
+    "insecure-registries": ["192.168.51.10:5002"]
+    }
+    
+# restart service
+    sudo service docker restart
+```
+And restart 
 
 ## 5. Optional: Docker Desktop Integration
 
